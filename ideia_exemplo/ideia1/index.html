@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Galera Tech 2026 - Powered by Apeti</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="style.css" type="text/css">
+
+    <style>
+
+    /* ===== CORES BASE (PRIORIDADE DO PRIMEIRO CÓDIGO) ===== */
+    :root {
+        --azul: #009bd6;
+        --azul-escuro: #006f9f;
+        --azul-claro: #e9f8ff;
+        --amarelo: #f8b000;
+        --cinza: #4a4a4a;
+        --cinza-escuro: #303030;
+        --cinza-claro: #f5f7fa;
+        --branco: #ffffff;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--cinza);
+        background-color: var(--cinza-claro);
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    /* ===== NAVBAR (BASE DO PRIMEIRO + MELHORIAS DO SEGUNDO) ===== */
+    .navbar {
+        background-color: var(--branco);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        padding: 15px 0;
+        transition: 0.4s;
+    }
+
+    .navbar-brand h3 {
+        color: var(--azul);
+        font-weight: 900;
+    }
+
+    .navbar-brand img {
+        height: 58px;
+        object-fit: contain;
+    }
+
+    .navbar-nav {
+        margin-left: auto;
+        gap: 10px;
+    }
+
+    .nav-link {
+        position: relative;
+        color: var(--cinza);
+        font-weight: 600;
+        padding: 10px 16px !important;
+        border-radius: 12px;
+        transition: 0.3s ease;
+    }
+
+    .nav-link:hover {
+        color: var(--azul);
+        background-color: rgba(0, 155, 214, 0.08);
+        transform: translateY(-2px);
+    }
+
+    .nav-link.active {
+        background-color: var(--azul);
+        color: var(--branco) !important;
+        box-shadow: 0 0 12px rgba(0, 155, 214, 0.35);
+    }
+
+    .navbar-toggler {
+        border: none;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: none;
+    }
+
+    /* ===== HERO (PRIORIDADE TOTAL DO PRIMEIRO) ===== */
+    .hero {
+        background: linear-gradient(135deg, #ffffff 0%, #000000 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 95px 0 75px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        width: 430px;
+        height: 430px;
+        background-color: rgba(248, 176, 0, 0.18);
+        border-radius: 50%;
+        right: -120px;
+        top: -100px;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 720px;
+    }
+
+    .tag {
+        display: inline-block;
+        background-color: rgba(0, 155, 214, 0.12);
+        color: var(--azul);
+        padding: 10px 20px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .hero h1,
+    .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
+        line-height: 1.08;
+        color: var(--cinza-escuro);
+        margin-top: 22px;
+        margin-bottom: 24px;
+    }
+
+    .hero h1 span,
+    .hero-content h1 span {
+        color: var(--azul);
+    }
+
+    .hero p,
+    .hero-content p {
+        font-size: 1.2rem;
+        line-height: 1.7;
+        color: #555;
+        max-width: 640px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background-color: var(--amarelo);
+        color: #222;
+        padding: 9px 18px;
+        border-radius: 40px;
+        font-weight: 900;
+        margin-bottom: 20px;
+    }
+
+    .hero-info-card {
+        background-color: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 24px;
+        padding: 20px;
+        margin-top: 32px;
+        max-width: 520px;
+    }
+
+    /* ===== HERO IMAGE ===== */
+    .hero-image {
+        position: relative;
+        z-index: 2;
+        border-radius: 34px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.13);
+        background: linear-gradient(
+            135deg,
+            var(--azul),
+            var(--azul-escuro)
+        );
+        height: 430px;
+    }
+
+    /* ===== BOTÕES ===== */
+    .btn-gt {
+        background-color: var(--azul);
+        color: var(--branco);
+        border-radius: 40px;
+        padding: 12px 26px;
+        font-weight: 700;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-gt:hover {
+        background-color: var(--azul-escuro);
+        color: var(--branco);
+        transform: scale(1.05);
+    }
+
+    .btn-outline-gt {
+        border: 2px solid var(--azul);
+        color: var(--azul);
+        border-radius: 40px;
+        padding: 12px 26px;
+        font-weight: 700;
+        transition: 0.3s;
+        background: transparent;
+    }
+
+    .btn-outline-gt:hover {
+        background-color: var(--azul);
+        color: var(--branco);
+    }
+
+    /* ===== SEÇÕES ===== */
+    section,
+    .section-padding {
+        padding: 100px 0;
+    }
+
+    .section-dark {
+        background-color: var(--branco);
+    }
+
+    .section-title {
+        font-size: 2.35rem;
+        font-weight: 900;
+        color: var(--cinza-escuro);
+        line-height: 1.15;
+        margin-bottom: 20px;
+    }
+
+    .section-text {
+        font-size: 1.05rem;
+        color: #666;
+        line-height: 1.7;
+    }
+
+    /* ===== CARDS GERAIS ===== */
+    .impact-card,
+    .about-box,
+    .step-card,
+    .learn-card,
+    .experience-card,
+    .side-testimonial,
+    .partner-slide-card {
+        background-color: var(--branco);
+        border-radius: 24px;
+        transition: 0.3s;
+    }
+
+    .impact-card,
+    .experience-card,
+    .partner-slide-card {
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.09);
+    }
+
+    .impact-card:hover,
+    .step-card:hover,
+    .learn-card:hover,
+    .experience-card:hover,
+    .partner-slide-card:hover {
+        transform: translateY(-6px);
+    }
+
+    /* ===== ABOUT ===== */
+    .about-box {
+        padding: 55px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.05);
+    }
+
+    .about-img {
+        border-radius: 28px;
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+    }
+
+    /* ===== APRENDIZADO ===== */
+    #aprendizado {
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .learn-card {
+        padding: 26px 24px;
+        height: 100%;
+        min-height: 205px;
+        border: 1px solid #e8eef3;
+    }
+
+    .learn-card i {
+        font-size: 32px;
+        color: var(--azul);
+        margin-bottom: 14px;
+    }
+
+    .learn-card h5 {
+        font-size: 1.08rem;
+        margin-bottom: 10px;
+        font-weight: 800;
+    }
+
+    .learn-card p {
+        font-size: 0.95rem;
+        line-height: 1.55;
+        margin-bottom: 0;
+    }
+
+    /* ===== EXPERIENCE ===== */
+    .experience-feature {
+        border-radius: 34px;
+        overflow: hidden;
+        position: relative;
+        min-height: 430px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+    }
+
+    .experience-feature img {
+        width: 100%;
+        height: 430px;
+        object-fit: cover;
+    }
+
+    .experience-feature-content {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 34px;
+        color: #fff;
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.78),
+            transparent
+        );
+    }
+
+    /* ===== TESTIMONIAL ===== */
+    .main-testimonial {
+        background: linear-gradient(135deg, #f7fbff, #ffffff);
+        border-radius: 34px;
+        padding: 46px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.07);
+    }
+
+    .testimonial-text {
+        font-size: 1.45rem;
+        line-height: 1.6;
+        color: #333;
+        font-weight: 500;
+    }
+
+    /* ===== CTA ===== */
+    .cta-final {
+        background: linear-gradient(135deg, #303030, #111);
+        color: var(--branco);
+        border-radius: 34px;
+        padding: 70px 30px;
+        text-align: center;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+        background-color: var(--branco);
+        padding: 55px 0 20px;
+    }
+
+    .footer-logo {
+        max-height: 65px;
+    }
+
+    /* ===== WHATSAPP FIXO ===== */
+    .whatsapp-fixed {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        background-color: #25d366;
+        color: white;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        text-decoration: none;
+        z-index: 999;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 991px) {
+
+        .navbar-collapse {
+            background-color: var(--branco);
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            animation: slideDown 0.4s ease;
+        }
+
+        .navbar-nav {
+            gap: 5px;
+        }
+
+        .nav-link {
+            text-align: center;
+        }
+
+        .hero {
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .hero h1,
+        .hero-content h1 {
+            font-size: 2.4rem;
+        }
+
+        .hero-image {
+            margin-top: 40px;
+            height: 300px;
+        }
+
+        .about-box {
+            padding: 32px;
+        }
+
+        .about-img {
+            height: 320px;
+        }
+
+        .learn-card {
+            min-height: auto;
+        }
+
+        .testimonial-text {
+            font-size: 1.15rem;
+        }
+
+        .main-testimonial {
+            padding: 30px;
+        }
+    }
+
+    /* ===== ANIMAÇÃO ===== */
+    @keyframes slideDown {
+
+        from {
+            opacity: 0;
+            transform: translateY(-15px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+</style>
+
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                <h3>Galera Tech</h3>
+            </a>
+
+            <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#inicio">Início</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#sobre">Sobre</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#jornada">Jornada</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#aprendizado">Aprendizado</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#turmas">Turmas</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#depoimentos">Depoimentos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#instagram">Instagram</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#padrinhos">Padrinhos</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#participar">Participar</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="inicio">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+
+                    <span class="tag">
+                        Capacitação gratuita em tecnologia
+                    </span>
+
+                    <h1>
+                        Jovens preparados para o
+                        <span>futuro da tecnologia</span>
+                    </h1>
+
+                    <p class="mt-4">
+                        O Galera Tech conecta estudantes,
+                        empresas, mentores e oportunidades reais
+                        para transformar conhecimento em carreira,
+                        autonomia e futuro profissional.
+                    </p>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+
+                        <a class="btn btn-gt" href="#">
+                            Quero Participar
+                        </a>
+
+                        <a class="btn btn-outline-gt" href="#">
+                            Quero Apoiar
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- IMAGEM -->
+                <div class="col-lg-6">
+
+                    <div class="hero-image"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===== SOBRE ===== -->
+    <section id="sobre">
+
+        <div class="container">
+
+            <h2 class="section-title">Sobre</h2>
+
+            <p class="section-text">
+                O Galera Tech é um programa voltado para jovens
+                que desejam aprender tecnologia e conquistar
+                oportunidades profissionais.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===== JORNADA ===== -->
+    <section id="jornada" class="section-dark">
+
+        <div class="container">
+
+            <h2 class="section-title">Jornada</h2>
+
+            <p class="section-text">
+                Conheça toda a jornada de aprendizado e evolução
+                dos participantes.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===== APRENDIZADO ===== -->
+    <section id="aprendizado">
+
+        <div class="container">
+
+            <h2 class="section-title">Aprendizado</h2>
+
+            <p class="section-text">
+                Cursos, oficinas e mentorias para preparar jovens
+                para o mercado tecnológico.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===== TURMAS ===== -->
+    <section id="turmas" class="section-dark">
+
+        <div class="container">
+
+            <h2 class="section-title">Turmas</h2>
+
+            <p class="section-text">
+                Diversas turmas já foram formadas com impacto real.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===== DEPOIMENTOS ===== -->
+    <section id="depoimentos">
+
+        <div class="container">
+
+            <h2 class="section-title">Depoimentos</h2>
+
+            <p class="section-text">
+                Veja histórias de jovens que transformaram suas vidas.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===== INSTAGRAM ===== -->
+    <section id="instagram" class="section-dark">
+
+        <div class="container">
+
+            <h2 class="section-title">Instagram</h2>
+
+            <p class="section-text">
+                Acompanhe nossas novidades e conteúdos.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===== PADRINHOS ===== -->
+    <section id="padrinhos">
+
+        <div class="container">
+
+            <h2 class="section-title">Padrinhos</h2>
+
+            <p class="section-text">
+                Empresas e parceiros que apoiam o projeto.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ===== PARTICIPAR ===== -->
+    <section id="participar" class="section-dark">
+
+        <div class="container">
+
+            <h2 class="section-title">Participar</h2>
+
+            <p class="section-text">
+                Faça parte dessa transformação através da tecnologia.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ===== SCRIPT MENU ===== -->
+    <script>
+
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navLinks.forEach(link => {
+
+            link.addEventListener('click', function (e) {
+
+                e.preventDefault();
+
+                // remove active
+                navLinks.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // adiciona active
+                this.classList.add('active');
+
+                // seção alvo
+                const targetId = this.getAttribute('href');
+
+                const targetSection = document.querySelector(targetId);
+
+                // scroll suave
+                targetSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+
+                // fecha mobile
+                const menu = document.querySelector('.navbar-collapse');
+
+                menu.classList.remove('show');
+
+            });
+
+        });
+
+    </script>
+
+    
+</body>
+
+</html>
